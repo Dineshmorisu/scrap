@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment Variables
+.env
+server/.env
+client/.env
+*.local
+
+# Production Builds
+dist/
+client/dist/
+build/
+
+# Uploaded Documents (keep directory tracked via .gitkeep)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Logs & OS Files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,369 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   ScrapX Global Theme CSS Variables
+   Supports: dark, light, blue, green (+ system resolving to dark/light)
+   ============================================================================ */
+
+:root,
+[data-theme='dark'] {
+  --bg-app: #0f172a;
+  --bg-elevated: #020617;
+  --bg-card: rgba(30, 41, 59, 0.78);
+  --bg-card-header: rgba(15, 23, 42, 0.55);
+  --bg-surface-muted: rgba(15, 23, 42, 0.65);
+  --bg-surface-hover: rgba(51, 65, 85, 0.35);
+  --bg-navbar: rgba(15, 23, 42, 0.85);
+  --bg-dropdown: #0f172a;
+  --bg-input: #1e293b;
+  --bg-backdrop: rgba(2, 6, 23, 0.8);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-color: #1e293b;
+  --border-input: #334155;
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --btn-primary-bg: #4f46e5;
+  --btn-primary-hover: #6366f1;
+  --btn-primary-text: #ffffff;
+  --btn-primary-shadow: rgba(79, 70, 229, 0.3);
+
+  --btn-secondary-bg: #334155;
+  --btn-secondary-hover: #475569;
+  --btn-secondary-text: #f1f5f9;
+
+  --btn-outline-border: #475569;
+  --btn-outline-text: #cbd5e1;
+  --btn-outline-hover: rgba(30, 41, 59, 0.85);
+
+  --accent-primary: #6366f1;
+  --accent-text: #818cf8;
+  --accent-soft-bg: rgba(99, 102, 241, 0.14);
+  --accent-soft-border: rgba(99, 102, 241, 0.32);
+
+  --brand-from: #818cf8;
+  --brand-to: #34d399;
+
+  --success-text: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(16, 185, 129, 0.28);
+
+  --warning-text: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.28);
+
+  --danger-text: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(239, 68, 68, 0.28);
+
+  --info-text: #38bdf8;
+  --info-bg: rgba(14, 165, 233, 0.12);
+  --info-border: rgba(14, 165, 233, 0.28);
+
+  --secondary-badge-text: #94a3b8;
+  --secondary-badge-bg: rgba(100, 116, 139, 0.14);
+  --secondary-badge-border: rgba(100, 116, 139, 0.28);
+
+  --shadow-card: 0 20px 25px -5px rgba(2, 6, 23, 0.35), 0 8px 10px -6px rgba(2, 6, 23, 0.25);
+  --scrollbar-track: rgba(15, 23, 42, 0.5);
+  --scrollbar-thumb: rgba(99, 102, 241, 0.35);
+  --scrollbar-thumb-hover: rgba(99, 102, 241, 0.6);
+}
+
+[data-theme='light'] {
+  --bg-app: #f1f5f9;
+  --bg-elevated: #e2e8f0;
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-card-header: #f8fafc;
+  --bg-surface-muted: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
+  --bg-navbar: rgba(255, 255, 255, 0.92);
+  --bg-dropdown: #ffffff;
+  --bg-input: #ffffff;
+  --bg-backdrop: rgba(15, 23, 42, 0.45);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --border-color: #e2e8f0;
+  --border-input: #cbd5e1;
+  --glass-border: rgba(15, 23, 42, 0.09);
+
+  --btn-primary-bg: #4f46e5;
+  --btn-primary-hover: #4338ca;
+  --btn-primary-text: #ffffff;
+  --btn-primary-shadow: rgba(79, 70, 229, 0.22);
+
+  --btn-secondary-bg: #e2e8f0;
+  --btn-secondary-hover: #cbd5e1;
+  --btn-secondary-text: #0f172a;
+
+  --btn-outline-border: #cbd5e1;
+  --btn-outline-text: #334155;
+  --btn-outline-hover: #f1f5f9;
+
+  --accent-primary: #4f46e5;
+  --accent-text: #4338ca;
+  --accent-soft-bg: rgba(79, 70, 229, 0.09);
+  --accent-soft-border: rgba(79, 70, 229, 0.25);
+
+  --brand-from: #4f46e5;
+  --brand-to: #059669;
+
+  --success-text: #047857;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(5, 150, 105, 0.28);
+
+  --warning-text: #b45309;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(217, 119, 6, 0.3);
+
+  --danger-text: #b91c1c;
+  --danger-bg: rgba(239, 68, 68, 0.1);
+  --danger-border: rgba(220, 38, 38, 0.25);
+
+  --info-text: #0369a1;
+  --info-bg: rgba(14, 165, 233, 0.12);
+  --info-border: rgba(2, 132, 199, 0.28);
+
+  --secondary-badge-text: #475569;
+  --secondary-badge-bg: rgba(100, 116, 139, 0.12);
+  --secondary-badge-border: rgba(100, 116, 139, 0.25);
+
+  --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: rgba(79, 70, 229, 0.35);
+  --scrollbar-thumb-hover: rgba(79, 70, 229, 0.6);
+}
+
+[data-theme='blue'] {
+  --bg-app: #071426;
+  --bg-elevated: #040d1a;
+  --bg-card: rgba(12, 32, 62, 0.84);
+  --bg-card-header: rgba(8, 22, 44, 0.72);
+  --bg-surface-muted: rgba(8, 22, 44, 0.72);
+  --bg-surface-hover: rgba(2, 132, 199, 0.18);
+  --bg-navbar: rgba(7, 20, 40, 0.9);
+  --bg-dropdown: #0a1b36;
+  --bg-input: #0d2547;
+  --bg-backdrop: rgba(4, 13, 26, 0.82);
+
+  --text-primary: #eff6ff;
+  --text-secondary: #bfdbfe;
+  --text-muted: #93c5fd;
+
+  --border-color: #163761;
+  --border-input: #1e497d;
+  --glass-border: rgba(147, 197, 253, 0.14);
+
+  --btn-primary-bg: #0284c7;
+  --btn-primary-hover: #0ea5e9;
+  --btn-primary-text: #ffffff;
+  --btn-primary-shadow: rgba(2, 132, 199, 0.35);
+
+  --btn-secondary-bg: #163761;
+  --btn-secondary-hover: #1e497d;
+  --btn-secondary-text: #eff6ff;
+
+  --btn-outline-border: #255794;
+  --btn-outline-text: #bfdbfe;
+  --btn-outline-hover: rgba(22, 55, 97, 0.65);
+
+  --accent-primary: #0ea5e9;
+  --accent-text: #38bdf8;
+  --accent-soft-bg: rgba(14, 165, 233, 0.16);
+  --accent-soft-border: rgba(56, 189, 248, 0.35);
+
+  --brand-from: #38bdf8;
+  --brand-to: #60a5fa;
+
+  --success-text: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(16, 185, 129, 0.3);
+
+  --warning-text: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(245, 158, 11, 0.3);
+
+  --danger-text: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(239, 68, 68, 0.3);
+
+  --info-text: #7dd3fc;
+  --info-bg: rgba(56, 189, 248, 0.15);
+  --info-border: rgba(56, 189, 248, 0.32);
+
+  --secondary-badge-text: #93c5fd;
+  --secondary-badge-bg: rgba(59, 130, 246, 0.14);
+  --secondary-badge-border: rgba(59, 130, 246, 0.28);
+
+  --shadow-card: 0 20px 25px -5px rgba(2, 10, 24, 0.45), 0 8px 10px -6px rgba(2, 10, 24, 0.3);
+  --scrollbar-track: rgba(7, 20, 38, 0.7);
+  --scrollbar-thumb: rgba(14, 165, 233, 0.38);
+  --scrollbar-thumb-hover: rgba(56, 189, 248, 0.65);
+}
+
+[data-theme='green'] {
+  --bg-app: #051914;
+  --bg-elevated: #03100d;
+  --bg-card: rgba(9, 40, 32, 0.85);
+  --bg-card-header: rgba(6, 28, 22, 0.72);
+  --bg-surface-muted: rgba(6, 28, 22, 0.72);
+  --bg-surface-hover: rgba(16, 185, 129, 0.16);
+  --bg-navbar: rgba(5, 25, 20, 0.9);
+  --bg-dropdown: #07221b;
+  --bg-input: #0b2e24;
+  --bg-backdrop: rgba(3, 16, 13, 0.82);
+
+  --text-primary: #ecfdf5;
+  --text-secondary: #a7f3d0;
+  --text-muted: #6ee7b7;
+
+  --border-color: #134e3e;
+  --border-input: #1b6b56;
+  --glass-border: rgba(110, 231, 183, 0.14);
+
+  --btn-primary-bg: #059669;
+  --btn-primary-hover: #10b981;
+  --btn-primary-text: #ffffff;
+  --btn-primary-shadow: rgba(5, 150, 105, 0.35);
+
+  --btn-secondary-bg: #134e3e;
+  --btn-secondary-hover: #1b6b56;
+  --btn-secondary-text: #ecfdf5;
+
+  --btn-outline-border: #1e735c;
+  --btn-outline-text: #a7f3d0;
+  --btn-outline-hover: rgba(19, 78, 62, 0.65);
+
+  --accent-primary: #10b981;
+  --accent-text: #34d399;
+  --accent-soft-bg: rgba(16, 185, 129, 0.16);
+  --accent-soft-border: rgba(52, 211, 153, 0.35);
+
+  --brand-from: #34d399;
+  --brand-to: #2dd4bf;
+
+  --success-text: #6ee7b7;
+  --success-bg: rgba(16, 185, 129, 0.18);
+  --success-border: rgba(52, 211, 153, 0.35);
+
+  --warning-text: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(245, 158, 11, 0.3);
+
+  --danger-text: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(239, 68, 68, 0.3);
+
+  --info-text: #38bdf8;
+  --info-bg: rgba(14, 165, 233, 0.14);
+  --info-border: rgba(56, 189, 248, 0.3);
+
+  --secondary-badge-text: #a7f3d0;
+  --secondary-badge-bg: rgba(16, 185, 129, 0.12);
+  --secondary-badge-border: rgba(52, 211, 153, 0.25);
+
+  --shadow-card: 0 20px 25px -5px rgba(2, 16, 12, 0.45), 0 8px 10px -6px rgba(2, 16, 12, 0.3);
+  --scrollbar-track: rgba(5, 25, 20, 0.7);
+  --scrollbar-thumb: rgba(16, 185, 129, 0.38);
+  --scrollbar-thumb-hover: rgba(52, 211, 153, 0.65);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    @apply antialiased font-sans min-h-screen transition-colors duration-200;
+  }
+
+  body::selection {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+  }
+}
+
+/* Glassmorphism surface */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+}
+
+.theme-navbar {
+  background: var(--bg-navbar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--border-color);
+}
+
+.theme-dropdown {
+  background: var(--bg-dropdown);
+  border: 1px solid var(--border-input);
+  box-shadow: var(--shadow-card);
+}
+
+.theme-brand-text {
+  background: linear-gradient(to right, var(--brand-from), var(--brand-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.theme-brand-badge {
+  background: linear-gradient(135deg, var(--btn-primary-bg), var(--accent-primary));
+}
+
+.theme-alert-success {
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+}
+
+.theme-alert-warning {
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
+}
+
+.theme-alert-danger {
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.theme-alert-info {
+  background-color: var(--info-bg);
+  border: 1px solid var(--info-border);
+  color: var(--info-text);
+}
+
+.theme-accent-box {
+  background-color: var(--accent-soft-bg);
+  border: 1px solid var(--accent-soft-border);
+  color: var(--accent-text);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
