@@ -192,3 +192,5 @@ Open `http://localhost:5173` in your browser.
 - `[Placeholder: 6-Stage Live Scrapping Job Tracker & Certificate of Deposit]`
 - `[Placeholder: Company Marketplace & Stage Advancement Console]`
 - `[Placeholder: Admin Company Approval, Valuation Rules & Mock Payout Console]`
+#   s c r a p  
+ 
